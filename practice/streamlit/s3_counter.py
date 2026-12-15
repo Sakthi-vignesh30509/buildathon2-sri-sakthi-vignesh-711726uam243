@@ -9,3 +9,4 @@ Task: two buttons, +1 and Reset. The count must NOT reset by itself when you cli
 4. Push your practice (see the end of 03-PRACTICE.md).
 """
 # Put the code from the guide here (start with: import streamlit as st).
+# Virtual environment (.venv) activate pannunga
