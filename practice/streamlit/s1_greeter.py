@@ -12,15 +12,15 @@ Task: a name box + a language dropdown (English / Tamil / Hindi).
 # Type the code from the guide here (start with: import streamlit as st).
 import streamlit as st
 
-st.title("🔢 Counter")
+st.title("👋 Greeter")
 
-if "count" not in st.session_state:      # only on the very first run
-    st.session_state.count = 0
+greetings = {"English": "Hello", "Tamil": "Vanakkam", "Hindi": "Namaste"}
 
-col1, col2 = st.columns(2)
-if col1.button("+1"):
-    st.session_state.count += 1
-if col2.button("Reset"):
-    st.session_state.count = 0
+name = st.text_input("Your name")
+language = st.selectbox("Language", list(greetings.keys()))
 
-st.metric("Count", st.session_state.count)
+if st.button("Greet me"):
+    if name:
+        st.success(f"{greetings[language]}, {name}! 🙏")
+    else:
+        st.warning("Please type your name first.")
